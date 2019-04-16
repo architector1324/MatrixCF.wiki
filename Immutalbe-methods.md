@@ -598,7 +598,7 @@ auto plat = ecl::System::getPlatform(0);
 auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
 
 int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
-mcf::Mat<int> A(2, 4);
+mcf::Mat<int> A(4, 2);
 mcf::Mat<int> B(2, 2);
 mcf::Mat<int> C(2, 2);
 
