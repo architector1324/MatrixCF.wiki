@@ -9,7 +9,7 @@ class mcf::Mat<T>{
 ```
 
 ### Constructors
-Okay, what you can do? First you need to create matrix!
+Okay, what you can do? First you need to create some matrix!
 1. Not-initialized matrix:
 ```c++
 mcf::Mat<T>();
