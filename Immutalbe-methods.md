@@ -1,6 +1,6 @@
 In this section we will see how to work with *immutable* methods (they don't change current matrix) on cpu and gpu.
 
-Usage:
+### Usage
 ```c++
 // A values have to be already initialized
 
@@ -8,6 +8,7 @@ mcf::Mat<T> B(h, w); // values are not-initialized
 A.immutable(B, ...);
 ```
 
+### Methods
 1. Apply function to each element of matrix:
 ```c++
 void map(const std::function<T(const T&)>& f, Mat<T>& result, TRANSPOSE option = NONE) const;
