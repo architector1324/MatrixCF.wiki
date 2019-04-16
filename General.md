@@ -78,7 +78,7 @@ A[0][0] = 5; // ok
 A[1][0] = A[0][0]; // ok!
 ```
 
-2. Get pointer to array:
+2. Cast to pointer (to array):
 ```c++
 operator T*();
 operator const T*() const;
@@ -92,6 +92,23 @@ void foo(int* a){
 
 mcf::Mat<T> A(3, 3);
 foo(A); // no problems
+```
+
+3. Out to stream:
+```c++
+std::ostream& << const Mat<T>&;
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4};
+mcf::Mat<T> A(p, 2, 2);
+
+std::cout << A;
+/*
+(1, 2)
+(3, 4)
+*/
 ```
 
 ### Copy / move
