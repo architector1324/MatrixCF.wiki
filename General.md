@@ -1,4 +1,4 @@
-The **MatrixCF** framework is contained in the namespace *mcf*, which contains only one class `Mat <T>`. This class is a template wrapper over the `Array <T>` object of the **EasyCL** library (representing a flat array of data on host and device).
+The **MatrixCF** framework is contained in the namespace *mcf*, which contains only one class `Mat <T>`. This class is a template wrapper over the `Array<T>` object of the **EasyCL** library (representing a flat array of data on host and device).
 ```c++
 class mcf::Mat<T>{
 size_t h; // rows count
