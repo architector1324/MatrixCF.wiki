@@ -157,3 +157,30 @@ std::cout << B;
 (3, 4)
 */
 ```
+
+6. View matrix (share array pointer):
+```c++
+void view(Mat<T>& X);
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4};
+mcf::Mat<int> A(p, 2, 2);
+mcf::Mat<int> B(2, 2);
+
+B.view(A);
+
+A[0][0] = 5;
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(5, 2)
+(3, 4)
+
+(5, 2)
+(3, 4)
+*/
+```
