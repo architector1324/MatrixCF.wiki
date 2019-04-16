@@ -235,7 +235,7 @@ mcf::Mat<int> A(3, 2);
 mcf::Mat<int> B(3, 1);
 
 video << A << B;
-A.reduce(B, mcf::REDUCE::COLUMNS);
+A.reduce(B, video, mcf::REDUCE::COLUMNS);
 video >> B;
 
 std::cout << A << std::endl;
