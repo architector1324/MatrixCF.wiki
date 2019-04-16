@@ -8,7 +8,7 @@ class mcf::Mat<T>{
 };
 ```
 
-## Contructors
+## Constructors
 Okay, what you can do? First you need to create matrix:
 ```c++
 mcf::Mat<T>();
@@ -29,6 +29,31 @@ mcf::Mat<int> C(ptr, 2, 2);
 (1, 2)
 (3, 4)
 */
+```
+
+## Getters / setters
+1. Get references to array object:
+```c++
+Array<T>& getArray();
+const Array<T>& getConstArray() const;
+```
+
+2. Get `w`, `h` and `total_size`:
+```c++
+const size_t getH() const;
+const size_t getW() const;
+const size_t getTotalSize() const; // count of elements in matrix
+```c++
+
+3. How about memory usage (in bytes)?:
+```c++
+size_t totalMemoryUsed() const;
+```
+
+4. Control elements of matrix:
+```c++
+const T& getE(size_t, size_t) const;
+void setE(const T&, size_t, size_t);
 ```
 
 ## Copy / move
