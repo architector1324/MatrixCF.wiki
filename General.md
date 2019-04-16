@@ -147,7 +147,7 @@ Mat<T>A(Mat<T>&&);
 A = std::move(Mat<T>&&);
 ```
 
-Example (move):
+Example:
 ```c++
 int ptr[] = {1, 2, 3, 4, 5, 6};
 
