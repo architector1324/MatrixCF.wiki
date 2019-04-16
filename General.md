@@ -39,11 +39,7 @@ mcf::Mat<T>(T* array, size_t h, size_t w);
 Example:
 ```c++
 int ptr[] = {1, 2, 3, 4};
-mcf::Mat<int> C(ptr, 2, 2);
-/*
-(1, 2)
-(3, 4)
-*/
+mcf::Mat<int> C(ptr, 2, 2); //
 ```
 
 ### Getters / setters
