@@ -10,7 +10,6 @@ class mcf::Mat<T>{
 
 ### Constructors
 Okay, what you can do? First you need to create some matrix!
-1. Not-initialized matrix:
 ```c++
 mcf::Mat<T>();
 mcf::Mat<T>(size_t h, size_t w);
