@@ -48,7 +48,13 @@ std::cout << A;
 
 3. Convert matrix to single row or column:
 ```c++
-void ravel(bool is_column = false);
+void ravel(mcf::RAVEL option = ROW);
+```
+
+*Note*:
+```c++
+mcf::RAVEL::ROW; // convert to row
+mcf::RAVEL::COLUMN; // convert to column
 ```
 
 Example:
@@ -61,7 +67,7 @@ std::cout << A << std::endl;
 A.ravel();
 std::cout << A << std::endl;
 
-A.ravel(true);
+A.ravel(mcf::RAVEL::COLUMN);
 std::cout << A;
 
 /*
