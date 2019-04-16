@@ -18,7 +18,9 @@ mcf::Mat<T>(T* array, size_t h, size_t w);
 Example:
 ```c++
 mcf::Mat<float> A; // not-initialized matrix
-mcf::Mat<double> B(3, 4); // matrix with 3 rows and 4 columns (elements are not-initialized)
+
+// matrix with 3 rows and 4 columns (elements are not-initialized)
+mcf::Mat<double> B(3, 4);
 
 int ptr[] = {1, 2, 3, 4};
 mcf::Mat<int> C(ptr, 2, 2);
