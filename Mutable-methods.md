@@ -43,3 +43,9 @@ std::cout << A;
 ```
 
 *Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` variable
+
+2. Fill matrix with value:
+```c++
+void full(const T& value);
+void full(const T& value, Computer& video, EXEC sync = SYNC);
+```
