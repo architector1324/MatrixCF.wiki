@@ -1,1 +1,45 @@
-1
+In this section we will see how to construct more complex matrices using *mutable* methods (methods that are changing our matrix) on cpu and gpu!
+
+1. Generate matrix from rule:
+```c++
+void gen(const std::function<T(size_t, size_t)>& f);
+void gen(const std::string& f, Computer& video, EXEC sync = SYNC);
+```
+
+Example:
+```c++
+mcf::Mat<int> A(3, 3);
+
+A.gen([](size_t i, size_t j){
+    return i + j;
+});
+
+std::cout << A;
+
+/*
+(0, 1, 2)
+(1, 2, 3)
+(2, 3, 4)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE:GPU);
+
+mcf::Mat<int> A(3, 3);
+
+video << A;
+B.gen("ret = i + j;", video);
+video >> A;
+
+std::cout << A;
+
+/*
+(0, 1, 2)
+(1, 2, 3)
+(2, 3, 4)
+*/
+```
+
+*Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` variable
