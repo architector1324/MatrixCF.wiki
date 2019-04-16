@@ -17,7 +17,7 @@ mcf::Mat<T>();
 
 Example:
 ```c++
-mcf::Mat<float> A; // not-initialized matrix
+mcf::Mat<float> A;
 ```
 
 2. Matrix with not-initialized elements:
