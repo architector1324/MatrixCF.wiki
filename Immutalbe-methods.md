@@ -9,6 +9,7 @@ A.immutable(B, ...);
 ```
 
 ### Methods
+
 1. Apply function to each element of matrix:
 ```c++
 void map(const std::function<T(const T&)>& f, Mat<T>& result, TRANSPOSE option = NONE) const;
