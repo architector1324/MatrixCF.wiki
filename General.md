@@ -8,6 +8,7 @@ class mcf::Mat<T>{
 };
 ```
 
+## Contructors
 Okay, what you can do? First you need to create matrix:
 ```c++
 mcf::Mat<T>();
@@ -30,6 +31,7 @@ mcf::Mat<int> C(ptr, 2, 2);
 */
 ```
 
+## Copy / move
 Okay, what next? You can use copy / move constructors or operator=:
 ```c++
 Mat<T> A(const Mat<T>&);
