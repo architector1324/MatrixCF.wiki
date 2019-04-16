@@ -185,7 +185,7 @@ std::cout << B;
 */
 ```
 
-7. Stack two matrices to current (horizontal):
+7. Stack two matrices on current (horizontal):
 ```c++
 void hstack(const Mat<T>& X, const Mat<T>& Y);
 void hstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
@@ -249,7 +249,7 @@ std::cout << C;
 */
 ```
 
-8. Stack two matrices to current (vertical):
+8. Stack two matrices on current (vertical):
 ```c++
 void vstack(const Mat<T>& X, const Mat<T>& Y);
 void vstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
