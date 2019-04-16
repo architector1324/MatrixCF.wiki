@@ -252,7 +252,7 @@ std::cout << B;
 */
 ```
 
-6. Sum two matrices:
+6. Add two matrices:
 ```c++
 void add(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
 void add(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
