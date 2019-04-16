@@ -2,7 +2,7 @@ In this section we will see how to construct more complex matrices using *mutabl
 
 Usage:
 ```c++
-mcf::Mat<T> A; // not-initialized matrix
+mcf::Mat<T> A(h, w); // values are not-initialized
 A.mutable_method(...);
 ```
 
