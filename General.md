@@ -184,7 +184,7 @@ Format:
 {
     "h": int,
     "w": int,
-    "total_size": int // just for info
+    "total_size": int,
     "array": [T]
 }
 ```
