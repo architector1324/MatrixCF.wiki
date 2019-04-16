@@ -188,5 +188,24 @@ Example:
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
 
-std::cout << A.reduce(); // 10
+std::cout << A.reduce(); // 1 + 2 + 3 + 4 = 10
+```
+
+5. Reduce matrix:
+```c++
+void reduce(Mat<T>& result, REDUCE option = FULL, TRANSPOSE transpose_option = NONE) const;
+void reduce(Mat<T>& result, Computer&, REDUCE option = FULL, TRANSPOSE transpose_option = NONE, EXEC sync = SYNC) const;
+```
+
+*Note*:
+```c++
+mcf::REDUCE::FULL; // reduce full
+mcf::REDUCE::ROWS; // reduce by rows
+mcf::REDUCE::COLUMNS; // reduce by columns
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4, 5, 6};
+
 ```
