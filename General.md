@@ -71,8 +71,8 @@ Example:
 int ptr[] = {1, 2, 3, 4};
 mcf::Mat<int> A(ptr, 2, 2);
 
-A[0]; // address first row
-A[1]; // address second row
+A[0]; // address of first row
+A[1]; // address of second row
 
 A[0][0] = 5; // ok
 A[1][0] = A[0][0]; // ok!
