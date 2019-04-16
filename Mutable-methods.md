@@ -184,3 +184,36 @@ std::cout << B;
 (3, 4)
 */
 ```
+
+7. Stack two matrices to current (horizontal):
+```c++
+void hstack(const Mat<T>& X, const Mat<T>& Y);
+void hstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
+```
+
+Example:
+```c++
+int a[] = {1, 2, 5, 6};
+int b[] = {3, 4, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 4);
+
+C.hstack(A, B);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(5, 6)
+
+(3, 4)
+(7, 8)
+
+(1, 2, 3, 4)
+(5, 6, 7, 8)
+*/
+```
