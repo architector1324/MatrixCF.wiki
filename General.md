@@ -32,9 +32,9 @@ How about to know some info about our matrix?
 
 1. Get `w`, `h` and `total_size`:
 ```c++
-const size_t getH() const;
-const size_t getW() const;
-const size_t getTotalSize() const; // count of elements in matrix
+size_t getH() const;
+size_t getW() const;
+size_t getTotalSize() const; // count of elements in matrix
 ```
 
 2. How about memory usage (in bytes)?:
