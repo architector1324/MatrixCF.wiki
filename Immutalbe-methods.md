@@ -125,3 +125,55 @@ std::cout << C;
 (10, 12)
 */
 ```
+
+3. Tranpose matrix:
+```c++
+void transpose(Mat<T>&) const;
+void transpose(Mat<T>&, Computer&, EXEC sync = SYNC) const;
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4, 5, 6};
+mcf::Mat<int> A(p, 3, 2);
+mcf::Mat<int> B(3, 2);
+
+A.transpose(B);
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(1, 2)
+(3, 4)
+(5, 6)
+
+(1, 3, 5)
+(2, 4, 6)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int p[] = {1, 2, 3, 4, 5, 6};
+mcf::Mat<int> A(p, 3, 2);
+mcf::Mat<int> B(3, 2);
+
+video << A << B;
+A.transpose(B, video);
+video >> B;
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(1, 2)
+(3, 4)
+(5, 6)
+
+(1, 3, 5)
+(2, 4, 6)
+*/
+```
