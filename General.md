@@ -180,7 +180,7 @@ static Mat<T> load(const std::string&);
 ```
 
 Format:
-```json
+```c++
 {
     "h": int,
     "w": int,
