@@ -20,7 +20,7 @@ float p[] = {1.0f, 2.0f, 3.0f, 4.0f};
 mcf::Mat<float> A(2, 2);
 mcf::Mat<float> B(2, 2);
 
-A.map([](const T& v){
+A.map([](const float& v){
     return v / 2.0f;
 }, B);
 
@@ -57,5 +57,71 @@ std::cout << B;
 
 (0.5, 1.0)
 (1.5, 2.0)
+*/
+```
+
+2. Apply 2d-function to each elements of two matrices:
+```c++
+void transform(const Mat<T>& X, const std::function<T(const T&, const T&)>& f, Mat<T>& result, TRANSPOSE option = NONE) const;
+void transform(const Mat<T>& X, const std::string& f, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
+```
+
+Example:
+```c++
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+A.transform(B, [](const int& v1, const int& v2){
+    return v1 + v2;
+}, C);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(6, 8)
+(10, 12)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+video << A << B << C;
+A.transform(B, "ret = v1 + v2;", C, video);
+video >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(6, 8)
+(10, 12)
 */
 ```
