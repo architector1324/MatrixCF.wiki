@@ -248,3 +248,71 @@ std::cout << C;
 (5, 6, 7, 8)
 */
 ```
+
+8. Stack two matrices to current (vertical):
+```c++
+void vstack(const Mat<T>& X, const Mat<T>& Y);
+void vstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
+```
+
+Example:
+```c++
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(4, 2);
+
+C.vstack(A, B);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(1, 2)
+(3, 4)
+(5, 6)
+(7, 8)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE:GPU);
+
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(4, 2);
+
+video << A << B << C;
+C.vstack(A, B);
+video >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(1, 2)
+(3, 4)
+(5, 6)
+(7, 8)
+*/
+```
