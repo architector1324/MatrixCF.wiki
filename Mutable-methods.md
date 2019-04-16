@@ -6,6 +6,8 @@ void gen(const std::function<T(size_t, size_t)>& f);
 void gen(const std::string& f, Computer& video, EXEC sync = SYNC);
 ```
 
+*Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` variable
+
 Example:
 ```c++
 mcf::Mat<int> A(3, 3);
@@ -41,8 +43,6 @@ std::cout << A;
 (2, 3, 4)
 */
 ```
-
-*Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` variable
 
 2. Fill matrix with value:
 ```c++
