@@ -8,7 +8,7 @@ class mcf::Mat<T>{
 };
 ```
 
-## Constructors
+### Constructors
 Okay, what you can do? First you need to create matrix:
 ```c++
 mcf::Mat<T>();
@@ -31,7 +31,7 @@ mcf::Mat<int> C(ptr, 2, 2);
 */
 ```
 
-## Getters / setters
+### Getters / setters
 1. Get `w`, `h` and `total_size`:
 ```c++
 const size_t getH() const;
@@ -56,7 +56,7 @@ const T& getE(size_t, size_t) const;
 void setE(const T&, size_t, size_t);
 ```
 
-## Copy / move
+### Copy / move
 Okay, what next? You can use copy / move constructors or operators!
 1. Copy
 ```c++
