@@ -55,7 +55,6 @@ Example:
 mcf::Mat<int> A(3, 3);
 
 A.full(2);
-
 std::cout << A;
 
 /*
@@ -81,5 +80,55 @@ std::cout << A;
 (2, 2, 2)
 (2, 2, 2)
 (2, 2, 2)
+*/
+```
+
+3. Fill matrix with zeros or ones:
+```c++
+void zeros();
+void zeros(Computer&, EXEC sync = SYNC);
+```
+
+```c++
+void ones();
+void ones(Computer&, EXEC sync = SYNC);
+```
+
+4. Fill diagonal with value (other with zeros):
+```c++
+void eye(const T& value = T(1));
+void eye(const T& value, Computer&, EXEC sync = SYNC);
+```
+
+Example:
+```c++
+mcf::Mat<int> A(3, 3);
+
+A.eye(2);
+std::cout << A;
+
+/*
+(2, 0, 0)
+(0, 2, 0)
+(0, 0, 2)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE:GPU);
+
+mcf::Mat<int> A(3, 3);
+
+video << A;
+A.eye(2, video);
+video >> A;
+
+std::cout << A;
+
+/*
+(2, 0, 0)
+(0, 2, 0)
+(0, 0, 2)
 */
 ```
