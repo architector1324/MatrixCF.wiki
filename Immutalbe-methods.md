@@ -199,13 +199,55 @@ void reduce(Mat<T>& result, Computer&, REDUCE option = FULL, TRANSPOSE transpose
 
 *Note*:
 ```c++
-mcf::REDUCE::FULL; // reduce full
-mcf::REDUCE::ROWS; // reduce by rows
-mcf::REDUCE::COLUMNS; // reduce by columns
+mcf::REDUCE::FULL; // full reduce
+mcf::REDUCE::ROWS; // reduce rows
+mcf::REDUCE::COLUMNS; // reduce columns
 ```
 
 Example:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6};
+mcf::Mat<int> A(3, 2);
+mcf::Mat<int> B(3, 1);
 
+A.reduce(B, mcf::REDUCE::COLUMNS);
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(1, 2)
+(3, 4)
+(5, 6)
+
+(3)
+(7)
+(11)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int p[] = {1, 2, 3, 4, 5, 6};
+mcf::Mat<int> A(3, 2);
+mcf::Mat<int> B(3, 1);
+
+video << A << B;
+A.reduce(B, mcf::REDUCE::COLUMNS);
+video >> B;
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(1, 2)
+(3, 4)
+(5, 6)
+
+(3)
+(7)
+(11)
+*/
 ```
