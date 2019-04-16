@@ -142,3 +142,48 @@ mcf::Mat<int> C = std::move(A); // grab all data from A to C (A uninitialized no
 
 B = std::move(C); // grab all data from C to B (C uninitialized now)
 ```
+
+### Computer
+**MatrixCF** framework provides you to work with matrices on gpu as well as on cpu! It's using `ecl::Computer` class to implement this. First of all, you need to know how to control data between host and device.
+
+1. Send array to computer:
+```c++
+void send(Computer&, EXEC sync = SYNC);
+```
+
+2. Receive data from computer:
+```c++
+void receive(Computer&, EXEC sync = SYNC);
+``` 
+
+3. Release data on computer:
+```c++
+void release(Computer&, EXEC sync = SYNC);
+```
+
+4. Grab data from computer (receive and release):
+```c++
+void grab(Computer&, EXEC sync = SYNC);
+```
+
+Also you can use overloaded operators:
+```c++
+ecl::Computer& << Mat<T>&; // send
+ecl::Computer& >> Mat<T>&; // receive
+```
+
+### Serialization
+You able to storage your matrices not only on RAM! Save and load matrix to json!
+```c++
+void save(const std::string&) const;
+static Mat<T> load(const std::string&);
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4};
+mcf::Mat<int> A(p, 2, 2);
+
+A.save("A.json");
+auto B = mcf::Mat<int>::load("A.json");
+```
