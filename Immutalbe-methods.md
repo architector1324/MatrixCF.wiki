@@ -251,3 +251,193 @@ std::cout << B;
 (11)
 */
 ```
+
+6. Sum two matrices:
+```c++
+void add(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
+void add(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
+```
+
+Example:
+```c++
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+A.add(B, C);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(6, 8)
+(10, 12)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+video << A << B << C;
+A.add(B, C, video);
+video >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(6, 8)
+(10, 12)
+*/
+```
+
+7. Subtract two matrices:
+```c++
+void sub(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
+void sub(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
+```
+
+8. [Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices)):
+```c++
+void hadamard(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
+void hadamard(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
+```
+
+9. Multiply by scalar:
+```c++
+void mul(const T&, Mat<T>&, TRANSPOSE option = NONE) const;
+void mul(const T&, Mat<T>&, Computer&, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4};
+mcf::Mat<int> A(p, 2, 2);
+mcf::Mat<int> B(2, 2);
+
+A.mul(2, B);
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(1, 2)
+(3, 4)
+
+(2, 4)
+(6, 8)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int p[] = {1, 2, 3, 4};
+mcf::Mat<int> A(p, 2, 2);
+mcf::Mat<int> B(2, 2);
+
+video << A << B;
+A.mul(2, B);
+video >> B;
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(1, 2)
+(3, 4)
+
+(2, 4)
+(6, 8)
+*/
+```
+
+10. Matrix multiplication:
+```c++
+void mul(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
+void mul(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
+```
+
+Example:
+```c++
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+A.mul(B, C);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(19, 22)
+(43, 50)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+video << A << B << C;
+A.mul(B, C);
+video >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(19, 22)
+(43, 50)
+*/
+```
