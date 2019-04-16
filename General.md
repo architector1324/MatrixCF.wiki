@@ -55,7 +55,7 @@ void setE(const T&, size_t, size_t);
 ```
 
 ### Overloaded operators
-You can use more convinient way to work with matrices - how about operators?
+You can use more convenient way to work with matrices - how about operators?
 
 1. Get pointer to row or get element:
 ```c++
