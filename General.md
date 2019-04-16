@@ -58,6 +58,42 @@ const T& getE(size_t, size_t) const;
 void setE(const T&, size_t, size_t);
 ```
 
+### Overloaded operators
+You can use more convinient way to work with matrices - how about operators?
+
+1. Get pointer to row or get element:
+```c++
+T* operator[](size_t);
+```
+
+Example:
+```c++
+int ptr[] = {1, 2, 3, 4};
+mcf::Mat<int> A(ptr, 2, 2);
+
+A[0]; // address first row
+A[1]; // address second row
+
+A[0][0] = 5; // ok
+A[1][0] = A[0][0]; // ok!
+```
+
+2. Get pointer to array:
+```c++
+operator T*();
+operator const T*() const;
+```
+
+Example:
+```c++
+void foo(int* a){
+    a[0] = 5;
+}
+
+mcf::Mat<T> A(3, 3);
+foo(A); // no problems
+```
+
 ### Copy / move
 Okay, what next? You can use copy / move constructors or operators!
 1. Copy
