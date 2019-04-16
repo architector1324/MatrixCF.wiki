@@ -32,12 +32,14 @@ mcf::Mat<int> C(ptr, 2, 2);
 ```
 
 ### Getters / setters
+How about to know some info about our matrix?
+
 1. Get `w`, `h` and `total_size`:
 ```c++
 const size_t getH() const;
 const size_t getW() const;
 const size_t getTotalSize() const; // count of elements in matrix
-```c++
+```
 
 2. How about memory usage (in bytes)?:
 ```c++
