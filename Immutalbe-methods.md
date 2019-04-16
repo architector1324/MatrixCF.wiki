@@ -177,3 +177,16 @@ std::cout << B;
 (2, 4, 6)
 */
 ```
+
+4. Reduce matrix (to scalar):
+```c+
+T reduce() const;
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4};
+mcf::Mat<int> A(p, 2, 2);
+
+std::cout << A.reduce(); // 10
+```
