@@ -86,12 +86,12 @@ std::cout << A;
 3. Fill matrix with zeros or ones:
 ```c++
 void zeros();
-void zeros(Computer&, EXEC sync = SYNC);
+void zeros(Computer& video, EXEC sync = SYNC);
 ```
 
 ```c++
 void ones();
-void ones(Computer&, EXEC sync = SYNC);
+void ones(Computer& video, EXEC sync = SYNC);
 ```
 
 4. Fill diagonal with value (other with zeros):
@@ -130,5 +130,30 @@ std::cout << A;
 (2, 0, 0)
 (0, 2, 0)
 (0, 0, 2)
+*/
+```
+
+5. Copy values from another matrix:
+```c++
+void cpy(const Mat<T>& X);
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4};
+mcf::Mat<int> A(p, 2, 2);
+mcf::Mat<int> B(2, 2);
+
+B.cpy(A);
+
+std::cout << A << std::endl;
+std::cout << B;
+
+/*
+(1, 2)
+(3, 4)
+
+(1, 2)
+(3, 4)
 */
 ```
