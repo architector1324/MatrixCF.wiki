@@ -217,3 +217,34 @@ std::cout << C;
 (5, 6, 7, 8)
 */
 ```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE:GPU);
+
+int a[] = {1, 2, 5, 6};
+int b[] = {3, 4, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 4);
+
+video << A << B << C;
+C.hstack(A, B);
+video >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(5, 6)
+
+(3, 4)
+(7, 8)
+
+(1, 2, 3, 4)
+(5, 6, 7, 8)
+*/
+```
