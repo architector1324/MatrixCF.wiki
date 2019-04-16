@@ -148,22 +148,22 @@ B = std::move(C); // grab all data from C to B (C uninitialized now)
 
 1. Send array to computer:
 ```c++
-void send(Computer&, EXEC sync = SYNC);
+void send(ecl::Computer&, EXEC sync = SYNC);
 ```
 
 2. Receive data from computer:
 ```c++
-void receive(Computer&, EXEC sync = SYNC);
+void receive(ecl::Computer&, EXEC sync = SYNC);
 ``` 
 
 3. Release data on computer:
 ```c++
-void release(Computer&, EXEC sync = SYNC);
+void release(ecl::Computer&, EXEC sync = SYNC);
 ```
 
 4. Grab data from computer (receive and release):
 ```c++
-void grab(Computer&, EXEC sync = SYNC);
+void grab(ecl::Computer&, EXEC sync = SYNC);
 ```
 
 Also you can use overloaded operators:
