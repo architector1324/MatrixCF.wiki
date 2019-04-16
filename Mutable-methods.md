@@ -49,3 +49,37 @@ std::cout << A;
 void full(const T& value);
 void full(const T& value, Computer& video, EXEC sync = SYNC);
 ```
+
+Example:
+```c++
+mcf::Mat<int> A(3, 3);
+
+A.full(2);
+
+std::cout << A;
+
+/*
+(2, 2, 2)
+(2, 2, 2)
+(2, 2, 2)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE:GPU);
+
+mcf::Mat<int> A(3, 3);
+
+video << A;
+A.full(2, video);
+video >> A;
+
+std::cout << A;
+
+/*
+(2, 2, 2)
+(2, 2, 2)
+(2, 2, 2)
+*/
+```
