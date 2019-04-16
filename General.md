@@ -8,7 +8,7 @@ class mcf::Mat<T>{
 };
 ```
 
-To create an object of this class:
+Okay, what you can do? First you need to create matrix:
 ```c++
 mcf::Mat<T>();
 mcf::Mat<T>(size_t h, size_t w);
@@ -28,4 +28,35 @@ mcf::Mat<int> C(ptr, 2, 2);
 (1, 2)
 (3, 4)
 */
+```
+
+Okay, what next? You can use copy / move constructors or operator=:
+```c++
+Mat<T> A(const Mat<T>&);
+A = const Mat<T>&;
+
+Mat<T>A(Mat<T>&&);
+A = std::move(Mat<T>&&);
+```
+
+Example (copy):
+```c++
+int ptr[] = {1, 2, 3, 4, 5, 6};
+
+mcf::Mat<int> A(ptr, 3, 2);
+mcf::Mat<int> B(3, 2);
+mcf::Mat<int> C = A; // copy constructor
+
+B = A; // clear B and copy all data from A
+```
+
+Example (move):
+```c++
+int ptr[] = {1, 2, 3, 4, 5, 6};
+
+mcf::Mat<int> A(ptr, 3, 2);
+mcf::Mat<int> B(3, 2);
+mcf::Mat<int> C = std::move(A); // grab all data from A to C (A uninitialized now)
+
+B = std::move(C); // grab all data from C to B (C uninitialized now)
 ```
