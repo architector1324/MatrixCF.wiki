@@ -4,12 +4,10 @@ Usage:
 ```c++
 // first you need to init A with values
 mcf::Mat<T> A(h, w);
-
 A.mutable(...);
 //
 
 mcf::Mat<T> B(h, w); // values are not-initialized
-
 A.immutable(B, ...);
 ```
 
