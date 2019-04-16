@@ -328,6 +328,64 @@ void hadamard(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
 void hadamard(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
+Example:
+```c++
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+A.mul(B, C);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(5, 12)
+(21, 32)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int a[] = {1, 2, 3, 4};
+int b[] = {5, 6, 7, 8};
+
+mcf::Mat<int> A(a, 2, 2);
+mcf::Mat<int> B(b, 2, 2);
+mcf::Mat<int> C(2, 2);
+
+video << A << B << C;
+A.mul(B, C);
+video >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+
+(5, 12)
+(21, 32)
+*/
+```
+
 9. Multiply by scalar:
 ```c++
 void mul(const T&, Mat<T>&, TRANSPOSE option = NONE) const;
