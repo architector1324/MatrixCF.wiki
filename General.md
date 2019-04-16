@@ -172,6 +172,19 @@ ecl::Computer& << Mat<T>&; // send
 ecl::Computer& >> Mat<T>&; // receive
 ```
 
+Example:
+```c++
+auto plat = ecl::System::getPlatform(0); // get first platform
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU); // get first gpu on platform
+
+mcf::Mat<float> A;
+
+video << A; // send A to video
+video >> A; // receive A from video
+
+ecl::System::release();
+```
+
 ### Serialization
 You able to storage your matrices not only on RAM! Save and load matrix to json!
 ```c++
