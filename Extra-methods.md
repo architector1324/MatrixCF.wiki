@@ -24,6 +24,8 @@ A.equals(B); // false
 void reshape(size_t new_h, size_t new_w);
 ```
 
+*Note*: `total_size` should be the same!
+
 Example:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6};
@@ -43,8 +45,6 @@ std::cout << A;
 (4, 5, 6)
 */
 ```
-
-*Note*: `total_size` should be the same!
 
 3. Convert matrix to single row or column:
 ```c++
