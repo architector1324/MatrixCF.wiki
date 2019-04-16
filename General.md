@@ -32,22 +32,22 @@ mcf::Mat<int> C(ptr, 2, 2);
 ```
 
 ## Getters / setters
-1. Get references to array object:
-```c++
-Array<T>& getArray();
-const Array<T>& getConstArray() const;
-```
-
-2. Get `w`, `h` and `total_size`:
+1. Get `w`, `h` and `total_size`:
 ```c++
 const size_t getH() const;
 const size_t getW() const;
 const size_t getTotalSize() const; // count of elements in matrix
 ```c++
 
-3. How about memory usage (in bytes)?:
+2. How about memory usage (in bytes)?:
 ```c++
 size_t totalMemoryUsed() const;
+```
+
+3. Get references to array object:
+```c++
+Array<T>& getArray();
+const Array<T>& getConstArray() const;
 ```
 
 4. Control elements of matrix:
@@ -57,16 +57,14 @@ void setE(const T&, size_t, size_t);
 ```
 
 ## Copy / move
-Okay, what next? You can use copy / move constructors or operator=:
+Okay, what next? You can use copy / move constructors or operators!
+1. Copy
 ```c++
 Mat<T> A(const Mat<T>&);
 A = const Mat<T>&;
-
-Mat<T>A(Mat<T>&&);
-A = std::move(Mat<T>&&);
 ```
 
-Example (copy):
+Example:
 ```c++
 int ptr[] = {1, 2, 3, 4, 5, 6};
 
@@ -75,6 +73,12 @@ mcf::Mat<int> B(3, 2);
 mcf::Mat<int> C = A; // copy constructor
 
 B = A; // clear B and copy all data from A
+```
+
+2. Move
+```c++
+Mat<T>A(Mat<T>&&);
+A = std::move(Mat<T>&&);
 ```
 
 Example (move):
