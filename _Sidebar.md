@@ -6,3 +6,6 @@
 
 **API**
 - [General](https://github.com/architector1324/MatrixCF/wiki/General)
+- [Extra methods](https://github.com/architector1324/MatrixCF/wiki/Extra-methods)
+- [Mutalbe methods](https://github.com/architector1324/MatrixCF/wiki/Mutable-methods)
+- [Immutalbe methods](https://github.com/architector1324/MatrixCF/wiki/Immutalbe-methods)
