@@ -179,6 +179,16 @@ void save(const std::string&) const;
 static Mat<T> load(const std::string&);
 ```
 
+Format:
+```json
+{
+    "h": int,
+    "w": int,
+    "total_size": int // just for info
+    "array": [T]
+}
+```
+
 Example:
 ```c++
 int p[] = {1, 2, 3, 4};
