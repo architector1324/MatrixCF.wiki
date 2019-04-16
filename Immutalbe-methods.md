@@ -2,10 +2,7 @@ In this section we will see how to work with *immutable* methods (they don't cha
 
 Usage:
 ```c++
-// first you need to init A with values
-mcf::Mat<T> A(h, w);
-A.mutable(...);
-//
+// A values have to be already initialized
 
 mcf::Mat<T> B(h, w); // values are not-initialized
 A.immutable(B, ...);
