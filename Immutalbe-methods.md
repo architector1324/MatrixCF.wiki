@@ -337,7 +337,7 @@ mcf::Mat<int> A(a, 2, 2);
 mcf::Mat<int> B(b, 2, 2);
 mcf::Mat<int> C(2, 2);
 
-A.mul(B, C);
+A.hadamard(B, C);
 
 std::cout << A << std::endl;
 std::cout << B << std::endl;
@@ -367,7 +367,7 @@ mcf::Mat<int> B(b, 2, 2);
 mcf::Mat<int> C(2, 2);
 
 video << A << B << C;
-A.mul(B, C);
+A.hadamard(B, C, video);
 video >> C;
 
 std::cout << A << std::endl;
@@ -421,7 +421,7 @@ mcf::Mat<int> A(p, 2, 2);
 mcf::Mat<int> B(2, 2);
 
 video << A << B;
-A.mul(2, B);
+A.mul(2, B, video);
 video >> B;
 
 std::cout << A << std::endl;
@@ -481,7 +481,7 @@ mcf::Mat<int> B(b, 2, 2);
 mcf::Mat<int> C(2, 2);
 
 video << A << B << C;
-A.mul(B, C);
+A.mul(B, C, video);
 video >> C;
 
 std::cout << A << std::endl;
@@ -497,5 +497,129 @@ std::cout << C;
 
 (19, 22)
 (43, 50)
+*/
+```
+
+11. Split matrices from current (horizontal):
+```c++
+void hsplit(Mat<T>& X, Mat<T>& Y) const;
+void hsplit(Mat<T>& X, Mat<T>& Y, Computer& video, EXEC sync = SYNC) const;
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
+mcf::Mat<int> A(2, 4);
+mcf::Mat<int> B(2, 2);
+mcf::Mat<int> C(2, 2);
+
+A.hsplit(B, C);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2, 3, 4)
+(5, 6, 7, 8)
+
+(1, 2)
+(5, 6)
+
+(3, 4)
+(7, 8)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
+mcf::Mat<int> A(2, 4);
+mcf::Mat<int> B(2, 2);
+mcf::Mat<int> C(2, 2);
+
+video << A << B << C;
+A.hsplit(B, C, video);
+video >> B >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2, 3, 4)
+(5, 6, 7, 8)
+
+(1, 2)
+(5, 6)
+
+(3, 4)
+(7, 8)
+*/
+```
+
+12. Split matrices from current (vertical):
+```c++
+void vsplit(Mat<T>& X, Mat<T>& Y) const;
+void vsplit(Mat<T>& X, Mat<T>& Y, Computer& video, EXEC sync = SYNC) const;
+```
+
+Example:
+```c++
+int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
+mcf::Mat<int> A(4, 2);
+mcf::Mat<int> B(2, 2);
+mcf::Mat<int> C(2, 2);
+
+A.vsplit(B, C);
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+(5, 6)
+(7, 8)
+
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
+
+int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
+mcf::Mat<int> A(2, 4);
+mcf::Mat<int> B(2, 2);
+mcf::Mat<int> C(2, 2);
+
+video << A << B << C;
+A.vsplit(B, C, video);
+video >> B >> C;
+
+std::cout << A << std::endl;
+std::cout << B << std::endl;
+std::cout << C;
+
+/*
+(1, 2)
+(3, 4)
+(5, 6)
+(7, 8)
+
+(1, 2)
+(3, 4)
+
+(5, 6)
+(7, 8)
 */
 ```
