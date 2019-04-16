@@ -6,7 +6,7 @@ mcf::Mat<T> A(h, w); // values are not-initialized
 A.mutable_method(...);
 ```
 
-### List
+### Methods
 1. Generate matrix from rule:
 ```c++
 void gen(const std::function<T(size_t, size_t)>& f);
