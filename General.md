@@ -13,31 +13,17 @@ Okay, what you can do? First you need to create some matrix!
 1. Not-initialized matrix:
 ```c++
 mcf::Mat<T>();
-```
-
-Example:
-```c++
-mcf::Mat<float> A;
-```
-
-2. Matrix with not-initialized elements:
-```c++
 mcf::Mat<T>(size_t h, size_t w);
-```
-
-Example:
-```c++
-// matrix with 3 rows and 4 columns
-mcf::Mat<double> B(3, 4);
-```
-
-3. Matrix from pointer:
-```c++
 mcf::Mat<T>(T* array, size_t h, size_t w);
 ```
 
 Example:
 ```c++
+mcf::Mat<float> A; // not-initialized matrix
+
+// matrix with 3 rows and 4 columns (not-initialized elements)
+mcf::Mat<double> B(3, 4);
+
 int ptr[] = {1, 2, 3, 4};
 mcf::Mat<int> C(ptr, 2, 2);
 ```
