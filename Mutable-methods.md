@@ -1,5 +1,11 @@
 In this section we will see how to construct more complex matrices using *mutable* methods (methods that are changing our matrix) on cpu and gpu!
 
+Usage:
+```c++
+mcf::Mat<T> A; // not-initialized matrix
+A.mutable_method(...);
+```
+
 1. Generate matrix from rule:
 ```c++
 void gen(const std::function<T(size_t, size_t)>& f);
