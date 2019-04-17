@@ -177,7 +177,7 @@ Example:
 auto plat = ecl::System::getPlatform(0); // get first platform
 auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU); // get first gpu on platform
 
-mcf::Mat<float> A;
+mcf::Mat<float> A(3, 3);
 
 video << A; // send A to video
 video >> A; // receive A from video
