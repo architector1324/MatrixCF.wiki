@@ -26,7 +26,7 @@ mcf::TRANSPOSE::BOTH;
 Example:
 ```c++
 float p[] = {1.0f, 2.0f, 3.0f, 4.0f};
-mcf::Mat<float> A(2, 2);
+mcf::Mat<float> A(p, 2, 2);
 mcf::Mat<float> B(2, 2);
 
 A.map([](const float& v){
@@ -50,7 +50,7 @@ auto plat = ecl::System::getPlatform(0);
 auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
 
 float p[] = {1.0f, 2.0f, 3.0f, 4.0f};
-mcf::Mat<float> A(2, 2);
+mcf::Mat<float> A(p, 2, 2);
 mcf::Mat<float> B(2, 2);
 
 video << A << B;
@@ -216,7 +216,7 @@ mcf::REDUCE::COLUMNS; // reduce columns
 Example:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6};
-mcf::Mat<int> A(3, 2);
+mcf::Mat<int> A(p, 3, 2);
 mcf::Mat<int> B(3, 1);
 
 A.reduce(B, mcf::REDUCE::COLUMNS);
@@ -240,7 +240,7 @@ auto plat = ecl::System::getPlatform(0);
 auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
 
 int p[] = {1, 2, 3, 4, 5, 6};
-mcf::Mat<int> A(3, 2);
+mcf::Mat<int> A(p, 3, 2);
 mcf::Mat<int> B(3, 1);
 
 video << A << B;
@@ -518,7 +518,7 @@ void hsplit(Mat<T>& X, Mat<T>& Y, Computer& video, EXEC sync = SYNC) const;
 Example:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
-mcf::Mat<int> A(2, 4);
+mcf::Mat<int> A(p, 2, 4);
 mcf::Mat<int> B(2, 2);
 mcf::Mat<int> C(2, 2);
 
@@ -545,7 +545,7 @@ auto plat = ecl::System::getPlatform(0);
 auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
 
 int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
-mcf::Mat<int> A(2, 4);
+mcf::Mat<int> A(p, 2, 4);
 mcf::Mat<int> B(2, 2);
 mcf::Mat<int> C(2, 2);
 
@@ -578,7 +578,7 @@ void vsplit(Mat<T>& X, Mat<T>& Y, Computer& video, EXEC sync = SYNC) const;
 Example:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
-mcf::Mat<int> A(4, 2);
+mcf::Mat<int> A(p, 4, 2);
 mcf::Mat<int> B(2, 2);
 mcf::Mat<int> C(2, 2);
 
@@ -607,7 +607,7 @@ auto plat = ecl::System::getPlatform(0);
 auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU);
 
 int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
-mcf::Mat<int> A(4, 2);
+mcf::Mat<int> A(p, 4, 2);
 mcf::Mat<int> B(2, 2);
 mcf::Mat<int> C(2, 2);
 
