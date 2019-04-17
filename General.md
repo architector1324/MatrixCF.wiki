@@ -86,7 +86,7 @@ void foo(int* a){
     a[0] = 5;
 }
 
-mcf::Mat<T> A(3, 3);
+mcf::Mat<int> A(3, 3);
 foo(A); // no problems
 ```
 
@@ -98,7 +98,7 @@ std::ostream& << const Mat<T>&;
 Example:
 ```c++
 int p[] = {1, 2, 3, 4};
-mcf::Mat<T> A(p, 2, 2);
+mcf::Mat<int> A(p, 2, 2);
 
 std::cout << A;
 /*
