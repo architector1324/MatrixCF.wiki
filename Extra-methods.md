@@ -9,7 +9,7 @@ bool equals(const Mat<T>& X) const;
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
-mcf::Mat<int> B(p, 2, 2);
+mcf::Mat<int> B = A;
 mcf::Mat<int> C(3, 2);
 
 A.equals(B); // true
