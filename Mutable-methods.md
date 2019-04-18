@@ -15,7 +15,7 @@ void gen(const std::string& f, Computer& video, EXEC sync = SYNC);
 
 *Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` variable
 
-Example:
+**Example**:
 ```c++
 mcf::Mat<int> A(3, 3);
 
@@ -57,7 +57,7 @@ void full(const T& value);
 void full(const T& value, Computer& video, EXEC sync = SYNC);
 ```
 
-Example:
+**Example**:
 ```c++
 mcf::Mat<int> A(3, 3);
 
@@ -107,7 +107,7 @@ void eye(const T& value = T(1));
 void eye(const T& value, Computer&, EXEC sync = SYNC);
 ```
 
-Example:
+**Example**:
 ```c++
 mcf::Mat<int> A(3, 3);
 
@@ -145,7 +145,7 @@ std::cout << A;
 void cpy(const Mat<T>& X);
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
@@ -170,7 +170,7 @@ std::cout << B;
 void view(Mat<T>& X);
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
@@ -198,7 +198,7 @@ void hstack(const Mat<T>& X, const Mat<T>& Y);
 void hstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
 ```
 
-Example:
+**Example**:
 ```c++
 int a[] = {1, 2, 5, 6};
 int b[] = {3, 4, 7, 8};
@@ -262,7 +262,7 @@ void vstack(const Mat<T>& X, const Mat<T>& Y);
 void vstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
 ```
 
-Example:
+**Example**:
 ```c++
 int a[] = {1, 2, 3, 4};
 int b[] = {5, 6, 7, 8};
