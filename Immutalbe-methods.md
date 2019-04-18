@@ -23,7 +23,7 @@ mcf::TRANSPOSE::SECOND; // transpose second matrix (if > 1)
 mcf::TRANSPOSE::BOTH;
 ```
 
-Example:
+**Example**:
 ```c++
 float p[] = {1.0f, 2.0f, 3.0f, 4.0f};
 mcf::Mat<float> A(p, 2, 2);
@@ -75,7 +75,7 @@ void transform(const Mat<T>& X, const std::function<T(const T&, const T&)>& f, M
 void transform(const Mat<T>& X, const std::string& f, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int a[] = {1, 2, 3, 4};
 int b[] = {5, 6, 7, 8};
@@ -141,7 +141,7 @@ void transpose(Mat<T>&) const;
 void transpose(Mat<T>&, Computer&, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6};
 mcf::Mat<int> A(p, 3, 2);
@@ -192,7 +192,7 @@ std::cout << B;
 T reduce() const;
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
@@ -213,7 +213,7 @@ mcf::REDUCE::ROWS; // reduce rows
 mcf::REDUCE::COLUMNS; // reduce columns
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6};
 mcf::Mat<int> A(p, 3, 2);
@@ -267,7 +267,7 @@ void add(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
 void add(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int a[] = {1, 2, 3, 4};
 int b[] = {5, 6, 7, 8};
@@ -337,7 +337,7 @@ void hadamard(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
 void hadamard(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int a[] = {1, 2, 3, 4};
 int b[] = {5, 6, 7, 8};
@@ -401,7 +401,7 @@ void mul(const T&, Mat<T>&, TRANSPOSE option = NONE) const;
 void mul(const T&, Mat<T>&, Computer&, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
@@ -451,7 +451,7 @@ void mul(const Mat<T>& X, Mat<T>& result, TRANSPOSE option = NONE) const;
 void mul(const Mat<T>& X, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int a[] = {1, 2, 3, 4};
 int b[] = {5, 6, 7, 8};
@@ -515,7 +515,7 @@ void hsplit(Mat<T>& X, Mat<T>& Y) const;
 void hsplit(Mat<T>& X, Mat<T>& Y, Computer& video, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
 mcf::Mat<int> A(p, 2, 4);
@@ -575,7 +575,7 @@ void vsplit(Mat<T>& X, Mat<T>& Y) const;
 void vsplit(Mat<T>& X, Mat<T>& Y, Computer& video, EXEC sync = SYNC) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6, 7, 8};
 mcf::Mat<int> A(p, 4, 2);
