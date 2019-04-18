@@ -5,7 +5,7 @@ Okay, in [previous](https://github.com/architector1324/MatrixCF/wiki/General) se
 bool equals(const Mat<T>& X) const;
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
@@ -26,7 +26,7 @@ void reshape(size_t new_h, size_t new_w);
 
 *Note*: `total_size` should be the same!
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4, 5, 6};
 mcf::Mat<int> A(p, 3, 2);
@@ -57,7 +57,7 @@ mcf::RAVEL::ROW; // convert to row
 mcf::RAVEL::COLUMN; // convert to column
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
