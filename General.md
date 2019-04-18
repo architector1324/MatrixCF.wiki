@@ -44,8 +44,8 @@ size_t totalMemoryUsed() const;
 
 3. Get references to array object:
 ```c++
-Array<T>& getArray();
-const Array<T>& getConstArray() const;
+array<T>& getArray();
+const array<T>& getConstArray() const;
 ```
 
 4. Control elements of matrix:
