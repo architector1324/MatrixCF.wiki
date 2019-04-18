@@ -16,7 +16,7 @@ mcf::Mat<T>(size_t h, size_t w);
 mcf::Mat<T>(T* array, size_t h, size_t w);
 ```
 
-Example:
+**Example**:
 ```c++
 mcf::Mat<float> A; // not-initialized matrix
 
@@ -62,7 +62,7 @@ You can use more convenient way to work with matrices - how about operators?
 T* operator[](size_t);
 ```
 
-Example:
+**Example**:
 ```c++
 int ptr[] = {1, 2, 3, 4};
 mcf::Mat<int> A(ptr, 2, 2);
@@ -80,7 +80,7 @@ operator T*();
 operator const T*() const;
 ```
 
-Example:
+**Example**:
 ```c++
 void foo(int* a){
     a[0] = 5;
@@ -95,7 +95,7 @@ foo(A); // no problems
 std::ostream& << const Mat<T>&;
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
@@ -115,7 +115,7 @@ Mat<T> A(const Mat<T>&);
 A = const Mat<T>&;
 ```
 
-Example:
+**Example**:
 ```c++
 int ptr[] = {1, 2, 3, 4, 5, 6};
 
@@ -132,7 +132,7 @@ Mat<T>A(Mat<T>&&);
 A = std::move(Mat<T>&&);
 ```
 
-Example:
+**Example**:
 ```c++
 int ptr[] = {1, 2, 3, 4, 5, 6};
 
@@ -172,7 +172,7 @@ ecl::Computer& << Mat<T>&; // send
 ecl::Computer& >> Mat<T>&; // receive
 ```
 
-Example:
+**Example**:
 ```c++
 auto plat = ecl::System::getPlatform(0); // get first platform
 auto video = ecl::Computer(0, plat, ecl::DEVICE::GPU); // get first gpu on platform
@@ -202,7 +202,7 @@ Format:
 }
 ```
 
-Example:
+**Example**:
 ```c++
 int p[] = {1, 2, 3, 4};
 mcf::Mat<int> A(p, 2, 2);
