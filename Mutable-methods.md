@@ -1,6 +1,6 @@
 In this section we will see how to construct more complex matrices using *mutable* methods (methods that are changing our matrix) on cpu and gpu!
 
-***Important note***: All OpenCL programs in methods are compiling in runtime! So, to boost up the compute speed they are caching in a static vector `cache`.
+***Important note***: All OpenCL programs in matrix compute methods are compiling in runtime! So, to boost up the compute speed they are caching in a static vector `cache`.
 
 ### Usage
 ```c++
