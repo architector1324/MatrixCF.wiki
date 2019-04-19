@@ -1,5 +1,7 @@
 In this section we will see how to construct more complex matrices using *mutable* methods (methods that are changing our matrix) on cpu and gpu!
 
+*Note*: All OpenCL programs in methods are compiling in runtime! So, to boost up the compute speed they are caching in vector `static std::vector<ecl::Program> cache`.
+
 ### Usage
 ```c++
 mcf::Mat<T> A(h, w); // values are not-initialized
