@@ -9,7 +9,49 @@ A.mutable_method(...);
 ```
 
 ### Methods
-1. Generate matrix from rule:
+1. For each element:
+```c++
+void foreach(const std::function<void(size_t, size_t)>&);
+void foreach(const std::string&, ecl::Computer&, ecl::EXEC sync = SYNC);
+```
+
+Example:
+```c++
+mcf::Mat<int> A(3, 3);
+
+A.gen([&A](size_t i, size_t j){
+    return A.setE(i + j, i, j);
+});
+
+std::cout << A;
+
+/*
+(0, 1, 2)
+(1, 2, 3)
+(2, 3, 4)
+*/
+```
+
+```c++
+auto plat = ecl::System::getPlatform(0);
+auto video = ecl::Computer(0, plat, ecl::DEVICE:GPU);
+
+mcf::Mat<int> A(3, 3);
+
+video << A;
+B.foreach("result[i * w + j] = i + j;", video);
+video >> A;
+
+std::cout << A;
+
+/*
+(0, 1, 2)
+(1, 2, 3)
+(2, 3, 4)
+*/
+```
+
+2. Generate matrix from rule:
 ```c++
 void gen(const std::function<T(size_t, size_t)>& f);
 void gen(const std::string& f, Computer& video, EXEC sync = SYNC);
@@ -53,7 +95,7 @@ std::cout << A;
 */
 ```
 
-2. Fill matrix with value:
+3. Fill matrix with value:
 ```c++
 void full(const T& value);
 void full(const T& value, Computer& video, EXEC sync = SYNC);
@@ -92,7 +134,7 @@ std::cout << A;
 */
 ```
 
-3. Fill matrix with zeros or ones:
+4. Fill matrix with zeros or ones:
 ```c++
 void zeros();
 void zeros(Computer& video, EXEC sync = SYNC);
@@ -103,7 +145,7 @@ void ones();
 void ones(Computer& video, EXEC sync = SYNC);
 ```
 
-4. Fill diagonal with value (other with zeros):
+5. Fill diagonal with value (other with zeros):
 ```c++
 void eye(const T& value = T(1));
 void eye(const T& value, Computer&, EXEC sync = SYNC);
@@ -142,7 +184,7 @@ std::cout << A;
 */
 ```
 
-5. Copy values from another matrix:
+6. Copy values from another matrix:
 ```c++
 void cpy(const Mat<T>& X);
 ```
@@ -167,7 +209,7 @@ std::cout << B;
 */
 ```
 
-6. View matrix (share array pointer):
+7. View matrix (share array pointer):
 ```c++
 void view(Mat<T>& X);
 ```
@@ -194,7 +236,7 @@ std::cout << B;
 */
 ```
 
-7. Stack two matrices on current (horizontal):
+8. Stack two matrices on current (horizontal):
 ```c++
 void hstack(const Mat<T>& X, const Mat<T>& Y);
 void hstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
@@ -258,7 +300,7 @@ std::cout << C;
 */
 ```
 
-8. Stack two matrices on current (vertical):
+9. Stack two matrices on current (vertical):
 ```c++
 void vstack(const Mat<T>& X, const Mat<T>& Y);
 void vstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
