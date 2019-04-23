@@ -32,7 +32,7 @@ std::cout << A;
 */
 ```
 
-*Note*: You can use *C* syntax on computer foreach function. You can use `h, w, i, j, result` builtin variables
+*Note*: You can use *C* syntax on computer foreach function. Builtin variables `h, w, i, j, result`
 
 ```c++
 auto plat = ecl::System::getPlatform(0);
