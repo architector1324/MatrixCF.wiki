@@ -32,6 +32,8 @@ std::cout << A;
 */
 ```
 
+*Note*: You can use *C* syntax on computer foreach function. You can use `h, w, i, j, result` builtin variables
+
 ```c++
 auto plat = ecl::System::getPlatform(0);
 auto video = ecl::Computer(0, plat, ecl::DEVICE:GPU);
@@ -57,7 +59,7 @@ void gen(const std::function<T(size_t, size_t)>& f);
 void gen(const std::string& f, Computer& video, EXEC sync = SYNC);
 ```
 
-*Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` variable
+*Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` builtin variable
 
 **Example**:
 ```c++
