@@ -19,7 +19,7 @@ Example:
 ```c++
 mcf::Mat<int> A(3, 3);
 
-A.gen([&A](size_t i, size_t j){
+A.foreach([&A](size_t i, size_t j){
     return A.setE(i + j, i, j);
 });
 
