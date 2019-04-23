@@ -15,6 +15,8 @@ void foreach(const std::function<void(size_t, size_t)>&);
 void foreach(const std::string&, ecl::Computer&, ecl::EXEC sync = SYNC);
 ```
 
+*Note*: You can use *C* syntax on computer foreach function. Builtin variables `h, w, i, j, result`
+
 Example:
 ```c++
 mcf::Mat<int> A(3, 3);
@@ -31,8 +33,6 @@ std::cout << A;
 (2, 3, 4)
 */
 ```
-
-*Note*: You can use *C* syntax on computer foreach function. Builtin variables `h, w, i, j, result`
 
 ```c++
 auto plat = ecl::System::getPlatform(0);
