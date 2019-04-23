@@ -77,7 +77,7 @@ void transform(const Mat<T>& X, const std::function<T(const T&, const T&)>& f, M
 void transform(const Mat<T>& X, const std::string& f, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
-*Note*: You can use *C* syntax on computer map function. Builtin variables: `v1, v2, ret`. Return value have to be stored in `ret` variable!
+*Note*: You can use *C* syntax on computer transform function. Builtin variables: `v1, v2, ret`. Return value have to be stored in `ret` variable!
 
 **Example**:
 ```c++
