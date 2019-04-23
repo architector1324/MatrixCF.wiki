@@ -15,6 +15,8 @@ void map(const std::function<T(const T&)>& f, Mat<T>& result, TRANSPOSE option =
 void map(const std::string& f, Mat<T>& result, Computer& video, TRANSPOSE option = NONE, EXEC sync = SYNC) const;
 ```
 
+*Note*: You can use *C* syntax on computer map function. Builtin variables: `v, ret`. Return value have to be stored in `ret` variable!
+
 *Note*:
 ```c++
 mcf::TRANSPOSE::NONE; // not transpose matrices
