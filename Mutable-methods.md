@@ -15,7 +15,7 @@ void foreach(const std::function<void(size_t, size_t)>&);
 void foreach(const std::string&, ecl::Computer&, ecl::EXEC sync = SYNC);
 ```
 
-*Note*: You can use *C* syntax on computer foreach function. Builtin variables `i, j, h, w, result`
+*Note*: You can use *C* syntax in computer foreach method. Builtin variables `i, j, h, w, result`
 
 Example:
 ```c++
@@ -59,7 +59,7 @@ void gen(const std::function<T(size_t, size_t)>& f);
 void gen(const std::string& f, Computer& video, EXEC sync = SYNC);
 ```
 
-*Note*: You can use *C* syntax on computer gen function. Builtin variables are the same as in `foreach` method, but return value have to be stored in `ret` variable!
+*Note*: You can use *C* syntax in computer gen method. Builtin variables are the same as in `foreach` method, but return value have to be stored in `ret` variable!
 
 **Example**:
 ```c++
