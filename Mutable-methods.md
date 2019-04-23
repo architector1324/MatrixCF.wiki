@@ -59,7 +59,7 @@ void gen(const std::function<T(size_t, size_t)>& f);
 void gen(const std::string& f, Computer& video, EXEC sync = SYNC);
 ```
 
-*Note*: You can use *C* syntax on computer gen function. Return value have to store to `ret` builtin variable
+*Note*: You can use *C* syntax on computer gen function. Return value have to be stored in `ret` builtin variable
 
 **Example**:
 ```c++
