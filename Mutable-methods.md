@@ -20,7 +20,7 @@ Example:
 mcf::Mat<int> A(3, 3);
 
 A.foreach([&A](size_t i, size_t j){
-    return A.setE(i + j, i, j);
+    A.setE(i + j, i, j);
 });
 
 std::cout << A;
