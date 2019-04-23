@@ -15,7 +15,7 @@ void foreach(const std::function<void(size_t, size_t)>&);
 void foreach(const std::string&, ecl::Computer&, ecl::EXEC sync = SYNC);
 ```
 
-*Note*: You can use *C* syntax on computer foreach function. Builtin variables `h, w, i, j, result`
+*Note*: You can use *C* syntax on computer foreach function. Builtin variables `i, j, h, w, result`
 
 Example:
 ```c++
