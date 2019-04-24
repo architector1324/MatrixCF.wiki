@@ -242,6 +242,8 @@ std::cout << B;
 ```c++
 void hstack(const Mat<T>& X, const Mat<T>& Y);
 void hstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
+
+void hstack(const std::vector<const Mat<T>*>& vec);
 ```
 
 **Example**:
@@ -306,6 +308,8 @@ std::cout << C;
 ```c++
 void vstack(const Mat<T>& X, const Mat<T>& Y);
 void vstack(const Mat<T>& X, const Mat<T>& Y, Computer& video, EXEC sync = SYNC);
+
+void vstack(const std::vector<const Mat<T>*>& vec);
 ```
 
 **Example**:
